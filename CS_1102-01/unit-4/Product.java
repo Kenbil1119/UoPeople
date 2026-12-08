@@ -1,11 +1,8 @@
-import java.util.*;
-import java.math.BigDecimal;
-
 public class Product {
     // Declare 3 private instance variables
-    private final String productName;
-    private final double price;
-    private int quantity, addedUnit = 0;
+    public final String productName;
+    public final double price;
+    public int quantity, cart = 0;
 
     // Initializer constructor
     public Product(String name, double price, int availableUnit) {
@@ -15,48 +12,49 @@ public class Product {
     }
 
     // Method to add unit of product to cart
-    public int addToCart(int unit) {
-        if (unit < 1)
+    public int addToCart(int unit) throws IllegalArgumentException {
+        // Catch invalid input
+        if (unit < 1) {
             System.out.printf("Can not add 0 or negative unit to the cart!\n");
-        if (unit > quantity)
-            System.out.printf("Only %d-unit available!", quantity);
-        else {
-            addedUnit += unit;
-            quantity -= unit;
-            System.out.printf("%d-unit added to cart!\n\tCart contains %d-unit of %s\n", unit, addedUnit, productName);
+            return (-1);
         }
-        return (addedUnit);
+        if (unit > quantity) {
+            System.out.printf("Only %d-unit available!", quantity);
+            return (-1);
+        }
+        cart += unit;
+        quantity -= unit;
+        System.out.printf("%d-unit added to cart!\n\tCart contains %d-unit of %s\n", unit, cart, productName);
+        return (0);
     }
 
     // Method to remove unit of product from cart
-    public int removeFromCart(int unit) {
+    public int removeFromCart(int unit) throws IllegalArgumentException {
         if (unit < 1) {
             System.out.println("Unit to be remove from cart should be greater than 0!");
-            System.out.printf("\t%d-unit in cart");
+            System.out.printf("\t%d-unit in cart", cart);
+            return (-1);
         }
-        if (unit > addedUnit) {
-            unit = addedUnit;
+        if (unit > cart) {
+            unit = cart;
             // Return cart unit to quantity
-            quantity += addedUnit;
-            addedUnit -= unit; // Empty cart
+            quantity += cart;
+            cart -= unit; // Empty cart
             System.out.printf("Cart is now EMPTY!", quantity);
+            return (0);
         }
-        else {
-            // Remove from cart
-            addedUnit -= unit;
-            // Add what is removed back to quantity
-            quantity += unit;
-
-            System.out.printf("%d-unit removed from cart!\n\tCart contains %d-unit of %s\n", unit, addedUnit, productName);
-        }
-        return (unit);
+        // Remove from cart
+        cart -= unit;
+        quantity += unit; // Add what is removed back to quantity
+        System.out.printf("%d-unit removed from cart!\n\tCart contains %d-unit of %s\n", unit, cart, productName);
+        return (0);
     }
 
     // Display Product information
     public void displayProductInfo() {
-        System.out.println("Product Name: " + product);
-        System.out.println("\t[Price] " + price);
-        System.out.println("\t[Available] "+product "in stock: "+quantity);
-        System.out.println(product+"\t[Cart] "+addedUnit);
+        System.out.println("Product Name: " + productName);
+        System.out.println("\t[Price] $" + price);
+        System.out.println("\t[Available] "+quantity);
+        System.out.println("\t[Cart] "+cart);
     }
 }
