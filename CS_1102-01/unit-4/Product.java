@@ -11,6 +11,13 @@ public class Product {
         quantity = availableUnit;
     }
 
+    // Empty Initializer constructor
+    public Product() {
+        productName = "";
+        price = 0;
+        quantity = 0;
+    };
+
     // Method to add unit of product to cart
     public int addToCart(int unit) throws IllegalArgumentException {
         // Catch invalid input
