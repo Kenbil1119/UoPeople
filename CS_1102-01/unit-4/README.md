@@ -1,4 +1,4 @@
-# Introduction to Java
+# Introduction to Java - Unit 4
 <details align = right>
     <summary>Course Info</summary>
 <p><b>Major:</b> BsCS</p>
@@ -7,14 +7,90 @@
 <p><b>Academic Year: </b> 2026/2027</p>
 </details>
 
-## Student Marks Recording System
+## Constructor | Library Management System | Cart Management System
 <details align = right>
     <summary>Program Info</summary>
-<p><b>Project Name</b>: Student Marks Recording System.</p>
-<p><b>Source File</b>: Record_mark.java"</p>
+<p><b>Project Name:</b> Product Cart Management System</p>
+<p><b>Source Files:</b> Product.java, ProductMain.java</p>
 <p><b>Programming Language</b>: Java</p>
 <p><b>Application Type</b>: Console-Based Application</p>
 </details>
+
+## Programs in This Directory
+
+This unit currently contains two Java source programs. The first records and calculates student marks, while the second implements a small console-based shopping cart.
+
+### Student Marks Recording System
+
+- **Source file:** `Record_mark.java`
+- **Main class:** `Record_mark`
+- **Purpose:** Accepts five subject marks, validates that each value is numeric and from 0 through 100, calculates the total and average, and reports a letter grade and performance level.
+
+The detailed usage, validation, calculation, and sample output for this program are documented below.
+
+> [!NOTE]
+> `Record_mark.java` is described in this README, but it is not currently present in this directory. Compile and run it only after adding the source file or copying it into this folder.
+
+### Product Shopping Cart
+
+- **Source files:** `Product.java` and `ProductMain.java`
+- **Main class:** `ProductMain`
+- **Supporting class:** `Product`
+- **Purpose:** Displays an available-product list, lets the user select a product and quantity, adds that quantity to a cart, and optionally removes units from the cart.
+
+#### `Product.java`
+
+`Product.java` defines the `Product` class and represents one item in the store.
+
+| Member | Type | Purpose |
+|:---|:---|:---|
+| `productName` | `String` | Stores the product's name. |
+| `price` | `double` | Stores the product's price. |
+| `quantity` | `int` | Stores the number of units currently available. |
+| `cart` | `int` | Stores the number of units currently in the cart. |
+
+The class provides these methods:
+
+- `Product(String name, double price, int availableUnit)` initializes a named product with its price and available quantity.
+- `Product()` creates an empty product with a blank name and zero price and quantity.
+- `addToCart(int unit)` validates and adds units to the cart. It rejects zero or negative quantities and quantities larger than the available stock.
+- `removeFromCart(int unit)` removes units from the cart and returns them to the available quantity. Removing more units than are in the cart empties the cart.
+- `displayProductInfo()` prints the product name, price, available quantity, and quantity in the cart.
+
+#### `ProductMain.java`
+
+`ProductMain.java` provides the console interface and entry point for the shopping-cart program.
+
+It creates a list containing three products:
+
+1. MacBook Pro 14 (M5)
+2. TP-Link Archer BE230
+3. Microsoft Xbox Series X
+
+The program then:
+
+1. Prints the welcome message and available-product list.
+2. Asks whether the user wants to add a product.
+3. Accepts a product name or a one-based product index.
+4. Reads a whole-number quantity.
+5. Adds the quantity to the selected product's cart.
+6. Displays the cart contents.
+7. Asks whether the user wants to remove products.
+8. Reads a removal quantity and updates the cart and available stock.
+9. Displays the final cart contents.
+
+For product selection, entering an empty line terminates the action. Invalid names, indexes, or quantities produce a validation message so the user can try again.
+
+#### Compile and Run the Shopping Cart
+
+Open a terminal in this directory and run:
+
+```bash
+javac Product.java ProductMain.java
+java ProductMain
+```
+
+The compiled `.class` files for `Product` and `ProductMain` are generated in the same directory.
 
 --
 ## 1. Project Overview
