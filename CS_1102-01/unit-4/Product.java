@@ -38,16 +38,15 @@ public class Product {
     // Method to remove unit of product from cart
     public int removeFromCart(int unit) throws IllegalArgumentException {
         if (unit < 1) {
-            System.out.println("Unit to be remove from cart should be greater than 0!");
+            System.out.println("Unit to be removed from cart should be greater than 0!");
             System.out.printf("\t%d-unit in cart", cart);
             return (-1);
         }
         if (unit > cart) {
-            unit = cart;
             // Return cart unit to quantity
             quantity += cart;
-            cart -= unit; // Empty cart
-            System.out.printf("Cart is now EMPTY!", quantity);
+            cart = 0; // Empty cart
+            System.out.printf("Cart is now EMPTY!\n");
             return (0);
         }
         // Remove from cart
