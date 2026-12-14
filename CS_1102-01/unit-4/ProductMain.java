@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class ProductMain {
     static Scanner input = new Scanner(System.in);
-    static Product[] Cart; // Create empty cart
+    private static Product[] Cart; // Create empty cart
     public static void main(String[] args) {
         Product[] productList = {
             new Product(
@@ -50,7 +50,7 @@ public class ProductMain {
         printList(Cart);
         
         // Check if cart is empty
-        if (Cart == null || Cart[0] == null || Cart[0].cart == 0) {
+        if (Cart == null || Cart[0] == null || Cart.length == 0) {
             System.out.println("Nothing to checkout in Cart");
             productList = null;
             Cart = null;
@@ -73,8 +73,14 @@ public class ProductMain {
         // Display the list of products in the cart
         System.out.println("-----> Products in Cart <-----");
         printList(Cart);
+        // Calculate total price
+        double totalPrice = 0;
+        for (int i = 0; i < Cart.length; i++)
+        {
+            totalPrice += (Cart[i].Cart() * Cart[i].Price());
+        }
         // Display Grand price
-        System.out.println("Total price at checkout: $" + (Cart[0].cart * Cart[0].price));
+        System.out.println("Total price at checkout: $"+totalPrice);
         input.close(); // Close the scanner to prevent resource leak
         Cart = null;
         productList = null; // Release the object and free up memory
@@ -89,7 +95,7 @@ public class ProductMain {
 
         System.out.printf("""
                 Which product? (Enter the Cart name or Index number).\n
-                Example: enter '%s' or '%d'\n""", list[0].productName, 1);
+                Example: enter '%s' or '%d'\n""", list[0].ProductName(), 1);
 
         while (true) {
             entry = input.nextLine().trim();
@@ -113,7 +119,7 @@ public class ProductMain {
             catch (NumberFormatException e) {
                 boolean found = false;
                 for (int index = 0; index < list.length; index++) {
-                    if (entry.equalsIgnoreCase(list[index].productName)) {
+                    if (entry.equalsIgnoreCase(list[index].ProductName())) {
                         // Add the selected product to the cart
                         Cart = new Product[]{list[index]};
                         found = true;
@@ -128,7 +134,7 @@ public class ProductMain {
             }
         }
         // Ask for number of unit
-        System.out.printf("How many unit of %s? (%d in cart)\n[unit] ", Cart[0].productName, Cart[0].cart);
+        System.out.printf("How many unit of %s? (%d in cart)\n[unit] ", Cart[0].ProductName(), Cart[0].Cart());
         while (true) {
             entry = input.nextLine().trim();
             if (entry.isEmpty()) {
