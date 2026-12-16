@@ -18,6 +18,6 @@ public class Vehicle {
 
     // Display Vehicle details method
     public void showDetails() {
-        System.out.printf("%s %s (%d)", brand, model, year);
+        System.out.printf("%s %s (%d)\n", brand, model, year);
     }
 }

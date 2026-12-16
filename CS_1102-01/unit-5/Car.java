@@ -1,13 +1,21 @@
 // Vehicle Subclass
 public class Car extends Vehicle {
     private String engineType, engineModel;
+    private final Vehicle car;
+   
+    // Car constructor
+    public Car(Vehicle object, String engineType, String engineModel) {
+        car = object;
+        this.engineType = engineType;
+        this.engineModel = engineModel;
+    }
 
     // Setter methods
     public void setEngineType(String type) {
         engineType = type;
     }
     public void setEngineModel(String model) {
-        engineType = model;
+        engineModel = model;
     }
 
     // Getter methods
@@ -20,7 +28,9 @@ public class Car extends Vehicle {
 
     // Overide superclass method
     public void showDetails() {
-        showDetails(); // From superclass
-        System.out.printf(" %s [%s]\n", engineType, engineModel);
+        System.out.println("===== Car Details =====");
+        car.showDetails(); // From superclass
+        System.out.printf("Engine Type: %s\n", engineType);
+        System.out.printf("Engine Model: %s\n", engineModel);
     }
 }
