@@ -1,4 +1,4 @@
-import java.util.*;
+package constructors;
 
 // Class definition
 public class RecordBook {
@@ -38,4 +38,3 @@ public class RecordBook {
 
     // Further method to save the bookInfoArray into a file.
 }
-

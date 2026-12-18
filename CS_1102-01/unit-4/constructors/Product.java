@@ -1,3 +1,5 @@
+package constructors;
+
 public class Product {
     // Declare 3 private instance variables
     private final String productName;

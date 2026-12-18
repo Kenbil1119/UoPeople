@@ -1,19 +1,24 @@
+package constructors;
+
 import java.util.*;
 
 public class Shelf {
-    public static void main(String[], args)
+    public static void main(String[] args)
     {
-        Scanner input = new Scanner(system.in);
+        Scanner input = new Scanner(System.in);
         int n; 
         String[][] bookList;
         String[] bookInfo = new String[4];
 
-        System.out.println("\tReady to record the books in shelf");
         while (true) {
-            System.out.printn("How many books available for recording? ");
+            System.out.println("How many books available for recording? ");
             if (input.hasNextInt()) {
                 n = input.nextInt();
-                break;
+                if (n > 0) {
+                    System.out.println("\tReady to record the books in shelf");
+                    break;
+                }
+                System.out.println("Input number greater than 0");
             }
             System.out.println("\tInvalid Input!\nPlease, input a valid whole number!");
         }
@@ -27,17 +32,18 @@ public class Shelf {
          */
         bookList = new String[n][4];
         // Start outer loop to iterate for n - 1
-            // Create Counter: int entered = 0;
+            int entered = 0; // Start counter for each inputs
             // Start inner loop to iterate for 4 - 1
                 // Read input in the above order into a 1D array: bookInfo
             // Copy bookInfo into bookList
-            System.out.printf("\tBook %d recorded!\n", counter++);
+            System.out.printf("\tBook %d recorded!\n", entered++);
 
         System.out.println("\tReady to record the books in shelf");
         System.out.println("\t\t. . .\t. . . \t. . .");
 
 
+        input.close(); // Close scanner
     }
     // Loop for user inputs follows
-    //
+
 }
