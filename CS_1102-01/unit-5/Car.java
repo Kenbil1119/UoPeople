@@ -1,11 +1,10 @@
 // Vehicle Subclass
 public class Car extends Vehicle {
     private boolean selfDriving, hybrid;
-    private final Vehicle car;
    
-    // Car constructor
-    public Car(Vehicle object, boolean selfDriving, boolean hybrid) {
-        car = object;
+    // Constructor
+    public Car(String brand, String model, int year, boolean selfDriving, boolean hybrid) {
+        super(brand, model, year); // Initialize superclass attributes
         this.selfDriving = selfDriving;
         this.hybrid = hybrid;
     }
@@ -26,12 +25,15 @@ public class Car extends Vehicle {
         return hybrid;
     }
 
+    @Override
     // Overide superclass method
     public void showDetails() {
         System.out.println("===== Car Details =====");
-        car.showDetails(); // From superclass
+        System.out.println("Brand: "+brand);
+        System.out.println("Model: "+model);
+        System.out.println("Year: "+year);
         System.out.println("Self Driving: "+(selfDriving ? "Yes" : "No"));
-        if (car.brand.equals("Tesla")) { // All Tesla vehicles are electric.
+        if (super.brand.equals("Tesla")) { // All Tesla vehicles are electric.
             System.out.println("Engine Type: Electric");
         } else {
             System.out.println("Engine Type: "+(hybrid ? "ICE & Electric" : "Internal Combustion Engine (ICE)"));

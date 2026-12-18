@@ -1,11 +1,10 @@
 // Vehicle Subclass
 public class Motorbike extends Vehicle {
     private String bikeClass;
-    private final Vehicle bike;
     
     // Motorbike constructor
-    public Motorbike(Vehicle object, String bikeClass) {
-        bike = object;
+    public Motorbike(String brand, String model, int year, String bikeClass) {
+        super(brand, model, year); // Initialize superclass attributes
         this.bikeClass = bikeClass;
     }
 
@@ -14,10 +13,13 @@ public class Motorbike extends Vehicle {
         return bikeClass;
     }
 
+    @Override
     // Overide superclass method
     public void showDetails() {
         System.out.println("===== Motorbike Details =====");
-        bike.showDetails(); // From superclass
-        System.out.printf("Bike Class: %s\n", bikeClass);
+        System.out.println("Brand: "+brand);
+        System.out.println("Model: "+model);
+        System.out.println("Year: "+year);
+        System.out.println("Class: "+bikeClass);
     }
 }
