@@ -1,5 +1,5 @@
 // Vehicle Subclass
-public class Car extends Vehicle {
+public class Car extends Vehicle implements Serviceable{
     private boolean selfDriving, hybrid;
    
     // Constructor
@@ -38,5 +38,17 @@ public class Car extends Vehicle {
         } else {
             System.out.println("Engine Type: "+(hybrid ? "ICE & Electric" : "Internal Combustion Engine (ICE)"));
         }
+    }
+    
+    @Override
+    // Define and implement scheduleService() method
+    public void scheduleService() {
+
+    }
+
+    @Override
+    // Define and implement completeService() method
+    public void completeService() {
+        
     }
 }

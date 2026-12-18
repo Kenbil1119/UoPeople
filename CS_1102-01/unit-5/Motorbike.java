@@ -1,5 +1,5 @@
 // Vehicle Subclass
-public class Motorbike extends Vehicle {
+public class Motorbike extends Vehicle implements Serviceable{
     private String bikeClass;
     
     // Motorbike constructor
@@ -21,5 +21,17 @@ public class Motorbike extends Vehicle {
         System.out.println("Model: "+model);
         System.out.println("Year: "+year);
         System.out.println("Class: "+bikeClass);
+    }
+    
+    @Override
+    // Define and implement scheduleService() method
+    public void scheduleService() {
+
+    }
+
+    @Override
+    // Define and implement completeService() method
+    public void completeService() {
+        
     }
 }
