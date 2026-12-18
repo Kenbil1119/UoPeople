@@ -1,8 +1,9 @@
 public class Product {
     // Declare 3 private instance variables
-    public final String productName;
-    public final double price;
-    public int quantity, cart = 0;
+    private final String productName;
+    private final double price;
+    private int quantity;
+    private int cart = 0; // additional variabkr for tracking cart units. 
 
     // Initializer constructor
     public Product(String name, double price, int availableUnit) {
@@ -18,8 +19,25 @@ public class Product {
         quantity = 0;
     };
 
+    // Product name getter method
+    public String ProductName() {
+        return this.productName;
+    }
+    // Price getter method
+    public double Price() {
+        return this.price;
+    }
+    // Quantity  getter method
+    public int Quantity() {
+        return this.quantity;
+    }
+    // cart name getter
+    public int Cart() {
+        return cart;
+    }
+
     // Method to add unit of product to cart
-    public int addToCart(int unit) throws IllegalArgumentException {
+    public int addToCart(int unit) {
         // Catch invalid input
         if (unit < 1) {
             System.out.printf("Can not add 0 or negative unit to the cart!\n");
@@ -36,7 +54,7 @@ public class Product {
     }
 
     // Method to remove unit of product from cart
-    public int removeFromCart(int unit) throws IllegalArgumentException {
+    public int removeFromCart(int unit) {
         if (unit < 1) {
             System.out.println("Unit to be removed from cart should be greater than 0!");
             System.out.printf("\t%d-unit in cart", cart);
@@ -59,8 +77,6 @@ public class Product {
     // Display Product information
     public void displayProductInfo() {
         System.out.println("Product Name: " + productName);
-        System.out.println("\t[Price] $" + price);
-        System.out.println("\t[Available] "+quantity);
-        System.out.println("\t[Cart] "+cart);
+        System.out.printf("Price: [$%.2f] | Available: [%d]\n", price, quantity);
     }
 }
