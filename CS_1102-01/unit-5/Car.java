@@ -31,6 +31,10 @@ public class Car extends Vehicle {
         System.out.println("===== Car Details =====");
         car.showDetails(); // From superclass
         System.out.println("Self Driving: "+(selfDriving ? "Yes" : "No"));
-        System.out.println("Engine Type: "+(hybrid ? "Petrol & Electric" : "Petrol"));
+        if (car.brand.equals("Tesla")) { // All Tesla vehicles are electric.
+            System.out.println("Engine Type: Electric");
+        } else {
+            System.out.println("Engine Type: "+(hybrid ? "ICE & Electric" : "Internal Combustion Engine (ICE)"));
+        }
     }
 }
