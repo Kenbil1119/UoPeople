@@ -1,36 +1,36 @@
 // Vehicle Subclass
 public class Car extends Vehicle {
-    private String engineType, engineModel;
+    private boolean selfDriving, hybrid;
     private final Vehicle car;
    
     // Car constructor
-    public Car(Vehicle object, String engineType, String engineModel) {
+    public Car(Vehicle object, boolean selfDriving, boolean hybrid) {
         car = object;
-        this.engineType = engineType;
-        this.engineModel = engineModel;
+        this.selfDriving = selfDriving;
+        this.hybrid = hybrid;
     }
 
     // Setter methods
-    public void setEngineType(String type) {
-        engineType = type;
+    public void setSelfDriving(boolean to) {
+        selfDriving = to;
     }
-    public void setEngineModel(String model) {
-        engineModel = model;
+    public void setEngineType(boolean toHybrid) {
+        hybrid = toHybrid;
     }
 
     // Getter methods
-    public String getEngineType() {
-        return engineType;
+    public boolean getSelfDriving() {
+        return selfDriving;
     }
-    public String getEngineModel() {
-        return engineModel;
+    public boolean getEngineType() {
+        return hybrid;
     }
 
     // Overide superclass method
     public void showDetails() {
         System.out.println("===== Car Details =====");
         car.showDetails(); // From superclass
-        System.out.printf("Engine Type: %s\n", engineType);
-        System.out.printf("Engine Model: %s\n", engineModel);
+        System.out.println("Self Driving: "+(selfDriving ? "Yes" : "No"));
+        System.out.println("Engine Type: "+(hybrid ? "Petrol & Electric" : "Petrol"));
     }
 }
