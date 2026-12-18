@@ -1,6 +1,20 @@
 # CS 1102-01: Introduction to Java
 
+<details align = right>
+    <summary>Course Info</summary>
+<p><b>Major: </b> BsCS</p>
+<p><b>Course Code: </b>CS 1102-01</p>
+<p><b>Instructor: </b>Amer Al-Rahayfeh</p>
+<p><b>Academic Year: </b>2026/2027</p>
+</details>
+---
+
 This directory contains Java coursework for CS 1102-01. Each unit folder holds its source files and, where available, a unit-specific README with further details.
+
+> [!NOTE]
+> This folder is created during academic terms at University of the People and the purpose of creating this folder is only for educational purpose, to keep record of files like assignments, codes, and projects, and to stay on track with the academic activities across all my devices (Mobile phone & PC).
+
+---
 
 ## Units
 
