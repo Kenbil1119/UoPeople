@@ -32,7 +32,7 @@ public class Car extends Vehicle implements Serviceable{
         System.out.println("Brand: "+brand);
         System.out.println("Model: "+model);
         System.out.println("Year: "+year);
-        System.out.println("Self Driving: "+(selfDriving ? "Yes" : "No"));
+        System.out.println("Special feature [self Driving]: "+(selfDriving ? "Yes" : "No"));
         if (super.brand.equals("Tesla")) { // All Tesla vehicles are electric.
             System.out.println("Engine Type: Electric");
         } else {
