@@ -40,15 +40,16 @@ public class Car extends Vehicle implements Serviceable{
         }
     }
     
+    // Implement scheduleService() method
     @Override
-    // Define and implement scheduleService() method
     public void scheduleService() {
-
+        System.out.println("Car Maintainance Service scheduled for:");
+        showDetails();
     }
 
+    // Implement completeService() method
     @Override
-    // Define and implement completeService() method
     public void completeService() {
-        
+        System.out.println("Car maintenance completed!");
     }
 }

@@ -22,16 +22,17 @@ public class Motorbike extends Vehicle implements Serviceable{
         System.out.println("Year: "+year);
         System.out.println("Class: "+bikeClass);
     }
-    
-    @Override
-    // Define and implement scheduleService() method
-    public void scheduleService() {
 
+    // Implement scheduleService() method
+    @Override
+    public void scheduleService() {
+        System.out.println("Motorbike Maintainance Service scheduled for:");
+        showDetails();
     }
 
+    // Implement completeService() method
     @Override
-    // Define and implement completeService() method
     public void completeService() {
-        
+        System.out.println("Motorbike Maintainance Service Completed!");
     }
 }

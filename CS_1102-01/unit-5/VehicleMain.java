@@ -18,5 +18,14 @@ public class VehicleMain {
                 object.showDetails();
                 System.out.println();
         }
+
+        // Upcasting interface
+        Serviceable service = (Car)vehicle.get(0); // Service first vehicle
+        service.scheduleService();
+        service.completeService();
+
+        service = (Motorbike)vehicle.get(vehicle.size() - 1); // Service last vehicle
+        service.scheduleService();
+        service.completeService();
     }
 }
