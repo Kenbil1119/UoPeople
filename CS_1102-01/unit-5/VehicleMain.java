@@ -15,14 +15,8 @@ public class VehicleMain {
 
         // Print details of all vehicles
         for (Vehicle object : vehicle) {
-            if (object instanceof Car) { // Check and print details of a car
                 object.showDetails();
                 System.out.println();
-            }
-            else { // It is a motorbike, else print details of motorbike
-                object.showDetails();
-                System.out.println();
-            }
         }
     }
 }

@@ -18,17 +18,6 @@ public abstract class Vehicle {
         year = 0;
     }
 
-    // Getter methods
-    public String getBrand() {
-        return brand;
-    }
-    public String getModel() {
-        return model;
-    }
-    public int getYear() {
-        return year;
-    }
-    
     // Display Vehicle details; interface method
     public abstract void showDetails();
 }
