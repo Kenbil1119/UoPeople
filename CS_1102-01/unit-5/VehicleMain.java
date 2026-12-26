@@ -9,7 +9,7 @@ public class VehicleMain {
         vehicle.add(new Car("Mercedes-Benz", "C300", 2023, false, true));
         vehicle.add(new Car("BMW", "3 Series", 2025, false, true));
         vehicle.add(new Motorbike("Honda", "CBR1000RR-R Fireblade", 2020, "Sport"));
-        vehicle.add(new Motorbike("Yamaha", "MT-09", 2021, "Naked"));
+        vehicle.add(new Motorbike("Yamaha", "MT-7", 2021, "Naked"));
         vehicle.add(new Motorbike("Kawasaki", "Ninja ZX-10R", 2022, "Sport"));
         vehicle.add(new Motorbike("BMW", "R 1300 GS", 2024, "Adventure"));
 
