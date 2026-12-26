@@ -1,11 +1,11 @@
 import java.time.*;
-import jaav.util.*;
+import java.util.*;
 
 public class TaskManager extends Application implements TaskDetails {
     protected final String name;
-    protected var taskList = new ArrayList<String>;
-    protected var dueDate = new LocalDate();
-    private var dueTime = new LocalTime()
+    protected ArrayList<String> taskList = new ArrayList<>();
+    protected LocalDate  dueDate = new LocalDate();
+    protected LocalTime dueTime = new LocalTime();
     
     public TaskManager(String studentName) {
         this.name = studentName;
@@ -16,16 +16,16 @@ public class TaskManager extends Application implements TaskDetails {
     }
 
     // Implements addTask();
-    @Overide
-    public addTask(String task) {
+    @Override
+    public void addTask(String task) {
         taskList.add(task);
-        // ApplicationTextField for "%s added to Task";
+        // ApplicationTextField for "%s added to Task"
     }
     
     // Implements setDeadline()
-    @Overide
-    public setDeadline(String dueDate, String dueTimei) thrown e {
-        this.dueDate = dueDate;
+    @Override
+    public void setDeadline(String dueDate, String dueTime) throws e {
+        this.dueDate = dueDates;
         this.dueTime = dueTime;
     }
 }
