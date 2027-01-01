@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run JavaFX Application",
+            "request": "launch",
+            "mainClass": "Library",
+            "vmArgs": "--module-path /opt/javafx-sdk-21.0.13.1/lib --add-modules javafx.controls,javafx.fxml"
+        }
+    ]
+}

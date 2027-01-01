@@ -3,5 +3,4 @@ public interface BookManagement {
 	void removeBook(String isbn);
 	Book searchBookByTitle(String title);
 	Book searchBookByAuthor(String author);	
-
 }

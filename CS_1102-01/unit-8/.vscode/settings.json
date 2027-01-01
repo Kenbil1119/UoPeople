@@ -1,0 +1,5 @@
+{
+    "java.project.referencedLibraries": [
+        "/opt/javafx-sdk-21.0.13.1/lib/*.jar"
+    ]
+}
